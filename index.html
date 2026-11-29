@@ -1,0 +1,2061 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171213">
+  <title>Selamat 6 bulan, Icha — dari Irul</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --white: #f4e8dd;
+  --muted: #bdaba3;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--sans);
+  background: #110e0f;
+  color: var(--white);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+button, input { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid #ffcc9b; outline-offset: 4px; }
+h1:focus, h2:focus { outline: none; }
+
+.scene {
+  isolation: isolate;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  min-height: 46px;
+  padding: .68rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: .86rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+}
+
+.action:hover:not(:disabled) { transform: translateY(-2px); }
+.action-primary { background: #f1d4bd; border-color: #fff0e0; color: #392321; }
+.action-primary:hover:not(:disabled) { background: #ffe9d7; }
+.action-primary:disabled { opacity: .62; }
+.action-outline { border-color: #896854; background: #1f1714; color: #f8dbc6; }
+.action-outline:hover { background: #33221b; border-color: #c09272; }
+.action-quiet { color: #dfc5b5; }
+.action-quiet:hover { background: #ffffff10; }
+
+.music-toggle {
+  position: fixed;
+  z-index: 5;
+  top: max(.75rem, calc(env(safe-area-inset-top) + .4rem));
+  right: max(.75rem, calc(env(safe-area-inset-right) + .4rem));
+  min-height: 44px;
+  padding-inline: .85rem;
+  border-color: #967568;
+  background: #130e11e8;
+  color: #f6dfd0;
+  font-size: .77rem;
+}
+.music-toggle:hover { background: #301d20; }
+
+.gate {
+  display: grid;
+  place-items: center;
+  padding: max(2rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 51%, #684638 0%, #382822 28%, transparent 58%),
+    radial-gradient(ellipse at 50% 12%, #352526 0%, #151315 62%);
+}
+
+.gate::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 44%, transparent 37%, #08060acc 100%);
+  pointer-events: none;
+}
+
+.gate-grain {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    repeating-linear-gradient(106deg, #fff0 0 3px, #ead6bd0a 4px 5px, #fff0 6px 13px),
+    repeating-linear-gradient(6deg, #fff0 0 3px, #1a07031c 4px 5px, #fff0 6px 11px);
+  mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+}
+
+.gate-inner { width: min(100%, 35rem); text-align: center; }
+.gate-heading .eyebrow { color: #e6aa96; }
+.gate-heading h1, .candle-invitation h2 {
+  margin: .47rem 0 .55rem;
+  font: 400 clamp(3rem, 8.1vw, 5.4rem)/.97 var(--serif);
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+.gate-heading em { color: #f2b59e; font-weight: 400; }
+.gate-help, .candle-invitation > p:last-child {
+  margin: .9rem 0 0;
+  color: var(--muted);
+  font-size: clamp(.82rem, 3.6vw, .99rem);
+  line-height: 1.5;
+}
+
+.padlock {
+  position: relative;
+  width: min(100%, 24.5rem);
+  aspect-ratio: 1.22;
+  margin: clamp(1.35rem, 4vh, 2.25rem) auto clamp(1.1rem, 3vh, 1.8rem);
+  perspective: 900px;
+  filter: drop-shadow(0 20px 26px #0a040897);
+}
+
+.shackle {
+  position: absolute;
+  inset: 0 25% 45%;
+  padding: clamp(12px, 4.9vw, 23px);
+  border-radius: 47% 47% 0 0 / 51% 51% 0 0;
+  background:
+    linear-gradient(151deg, transparent 8%, #fff0 25%, #fff4 28%, transparent 35%, #1404065e 58%, transparent 82%),
+    linear-gradient(90deg, #3b2625, #a4786d 2%, #e9baa2 5%, #fff0d5 8%, #cf9580 13%, #8d5d52 18%, #523637 24%, #b78070 39%, #e5ad93 52%, #915e52 72%, #492b29 85%, #925d51 90%, #e5ab91 95%, #633e37 99%);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transform-origin: 89% 89%;
+  will-change: transform;
+}
+
+.lock-body {
+  position: absolute;
+  inset: 37% 0 0;
+  padding: 3px 5px 8px 3px;
+  border: 1px solid #a67568;
+  border-radius: 10% / 17%;
+  background: linear-gradient(151deg, #fff3de, #c19080 18%, #8d5349 47%, #442829 64%, #160e12 92%);
+  box-shadow: inset 0 2px 1px #fff4d7a8, inset -2px -2px #271617, 0 5px 5px #10080ade;
+}
+
+.lock-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(.15rem, 1vw, .42rem);
+  height: 100%;
+  padding: .1rem clamp(.8rem, 6vw, 2rem) .15rem;
+  border: 1px solid #ffd5bad4;
+  border-radius: inherit;
+  background:
+    linear-gradient(112deg, transparent 8%, #fff4d020 28%, #270a071f 60%, transparent 95%),
+    repeating-linear-gradient(0deg, #e6ad8e24 0 1px, #32121118 2px 3px, #fff0 4px 6px),
+    linear-gradient(151deg, #9b6458, #e2a988 24%, #e8b29a 32%, #ba7a65 58%, #9c5950 92%);
+  box-shadow: inset 0 2px 2px #fff5ce68, inset 1px -4px 6px #5d3129aa;
+}
+
+.engraving {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(.59rem, 2.4vw, .82rem);
+  font-weight: 700;
+  letter-spacing: .28em;
+  color: #532b26;
+  text-shadow: 0 1px #ffd3ad9e, 0 -1px #3b201480;
+}
+
+.screw {
+  position: absolute;
+  width: clamp(8px, 2.7vw, 13px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: rotate(-33deg);
+  background: linear-gradient(180deg, transparent 42%, #492322 44% 53%, #ffe5b7 58%, transparent 61%),
+    linear-gradient(135deg, #ffe6c7, #a3735d 54%, #6e4138);
+  box-shadow: 0 1px 3px #2f140e, inset 0 0 1px #fff3db;
+}
+.upper-left { top: 10%; left: 4%; }
+.upper-right { top: 10%; right: 4%; }
+.lower-left { bottom: 11%; left: 4%; }
+.lower-right { bottom: 11%; right: 4%; }
+
+.dials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 3vw, 15px);
+}
+.dial-group { display: grid; gap: 0; min-width: 0; }
+.dial-label {
+  font-size: clamp(.57rem, 1.9vw, .70rem);
+  font-weight: 750;
+  letter-spacing: .10em;
+  color: #492925;
+  text-transform: uppercase;
+  text-shadow: 0 1px #ffe0b96e;
+}
+.dial-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  padding-inline: 2px;
+  border-radius: 8px;
+  background: #6b3c333f;
+  box-shadow: inset 0 1px 2px #3b201d67, 0 1px #fbd8b066;
+}
+.dial { display: grid; min-width: 0; }
+.dial-arrow {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: clamp(28px, 6.5vw, 37px);
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #462521;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.dial-arrow:hover { background: #ffddac42; }
+.dial-arrow:focus-visible { outline: 2px solid #4d2824; outline-offset: -2px; }
+.dial-window {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #2c1a19;
+  border-radius: 5px;
+  box-shadow: 0 1px #fbe0bc98, 0 -1px #7a473a;
+  background: #2f2022;
+}
+.dial-window input {
+  width: 100%;
+  height: clamp(30px, 8.8vw, 42px);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  text-align: center;
+  color: #fff4df;
+  font: 650 clamp(17px, 6.3vw, 27px)/1 ui-monospace, Consolas, monospace;
+  background: linear-gradient(#191215, #4b3632 29%, #765345 51%, #49312c 72%, #1a1013);
+  text-shadow: 0 2px 2px #160d10;
+  caret-color: #ffe7ba;
+}
+.dial-window input:focus-visible { outline-offset: -3px; }
+.dial-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(100deg, #fff0 0 2px, #dab79114 3px 4px, #fff0 5px 8px);
+  pointer-events: none;
+}
+
+.lock-message {
+  min-height: 1.5rem;
+  margin: .55rem 0 0;
+  color: #f5ccc0;
+  font-size: .82rem;
+}
+.padlock.incorrect .lock-body { animation: shake .36s ease-out; }
+.padlock.released .shackle { animation: release .75s cubic-bezier(.3,.85,.19,1.03) forwards; }
+.padlock.released .lock-body { animation: settle .55s ease-out; }
+.gate.closing .gate-inner { animation: gate-out .5s .48s both; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+@keyframes release {
+  0% { transform: translateY(0); }
+  42% { transform: translateY(-21%); }
+  100% { transform: translateY(-21%) rotateY(-40deg) rotateZ(12deg); }
+}
+@keyframes settle { 45% { transform: translateY(4px) rotateZ(-1deg); } }
+@keyframes gate-out { to { opacity: 0; transform: scale(1.04); filter: blur(8px); } }
+
+.fireworks { background: #080a11; }
+#sky, .sky-vignette { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky-vignette {
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 49%, transparent 25%, #02040a58 100%),
+    linear-gradient(transparent 70%, #02030a94 100%);
+}
+.skip {
+  position: absolute;
+  bottom: max(1.35rem, calc(env(safe-area-inset-bottom) + 1rem));
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  color: #ffe5d8;
+  border-color: #937a7c;
+  background: #100b13e6;
+}
+.skip:hover { background: #2e1b27; }
+.fireworks.ending { animation: sky-darkens .46s ease-in both; }
+@keyframes sky-darkens { to { opacity: .03; } }
+
+.teaser {
+  position: relative;
+  --ember-start-x: 57%;
+  --ember-start-y: 22%;
+  background: #0c090b;
+  text-align: center;
+}
+.teaser-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 35%, #70402691, #361e211c 25%, #0c090b00 62%);
+  animation: ember-light 2s ease both;
+}
+@keyframes ember-light {
+  0%, 28% { opacity: 0; }
+  72% { opacity: .76; }
+  100% { opacity: .62; }
+}
+.teaser-envelope {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 37%;
+  width: clamp(140px, 36vw, 201px);
+  aspect-ratio: 1.58;
+  translate: -50% -50%;
+  rotate: -7deg;
+  overflow: hidden;
+  border: 1px solid #9d6b4b;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #ae754c, #5e362b 35%, #2c1b1c 80%);
+  box-shadow: 0 15px 36px #060305ba, inset 0 0 18px #140a0b71;
+  animation: envelope-emerges 2s ease both;
+}
+.teaser-envelope::before,
+.teaser-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(154deg, #cf9f6f, #6a4032 50%, #432721);
+}
+.teaser-envelope::before { clip-path: polygon(0 100%, 50% 42%, 100% 100%); opacity: .52; }
+.teaser-envelope::after { clip-path: polygon(0 0, 100% 0, 50% 61%); }
+.teaser-wax {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 56%;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 45% 54% 48% 43%;
+  background: radial-gradient(circle at 31% 22%, #b75742, #752523 65%, #472322);
+  box-shadow: inset 0 1px 2px #ffc0a052, 0 2px 5px #1e0d0d;
+  color: #e89b79;
+  font: italic 600 16px/1 var(--serif);
+  text-shadow: 0 1px #4b1f24;
+}
+@keyframes envelope-emerges {
+  0%, 39% { opacity: 0; filter: brightness(.24); }
+  100% { opacity: 1; filter: brightness(.79); }
+}
+.teaser-ember {
+  position: absolute;
+  z-index: 1;
+  top: var(--ember-start-y);
+  left: var(--ember-start-x);
+  width: 5px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff4cb;
+  box-shadow: 0 0 7px 2px #ffca81, 0 0 27px 9px #ff8e4a72;
+  animation: last-ember 2.25s ease-in-out both;
+}
+@keyframes last-ember {
+  0% { opacity: .88; scale: .72; }
+  29% { left: 54%; opacity: .77; }
+  64% { left: 48.5%; top: 32%; opacity: 1; scale: 1.17; }
+  84% { left: 50%; top: 37%; opacity: .78; scale: .8; }
+  100% { left: 50%; top: 38%; opacity: 0; scale: .3; }
+}
+.teaser-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 39rem);
+  margin-inline: auto;
+  padding: min(53svh, 30rem) 1rem 2rem;
+  animation: teaser-copy-in .65s ease both;
+}
+@keyframes teaser-copy-in { from { opacity: 0; transform: translateY(8px); } }
+.teaser-copy h2 {
+  margin: 0 0 1.5rem;
+  color: #f6e3d4;
+  font: 400 clamp(2.1rem, 5.7vw, 3.65rem)/1.02 var(--serif);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.teaser-copy h2 em {
+  display: block;
+  margin-top: .48rem;
+  color: #e0ad91;
+  font-size: .64em;
+  line-height: 1.2;
+  letter-spacing: -.018em;
+}
+
+.finale {
+  display: grid;
+  place-content: center;
+  padding: max(1.6rem, env(safe-area-inset-top)) .85rem max(1.25rem, env(safe-area-inset-bottom));
+  background: #0e0a0b;
+  --wax-height: 112px;
+  --light: 0;
+}
+.candle-room {
+  z-index: -1;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 64%, #c6622c72, #55241765 20%, transparent 59%),
+    radial-gradient(ellipse at 50% 35%, #683423, #1f1413 62%, #0e0a0b 85%);
+  opacity: var(--light);
+  transition: opacity 700ms ease;
+}
+.finale-inner {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  width: min(100vw - 1.7rem, 43rem);
+}
+.candle-invitation {
+  align-self: center;
+  text-align: center;
+  padding: 1.4rem .4rem;
+  min-height: 190px;
+  display: grid;
+  place-content: center;
+}
+.candle-invitation .eyebrow { color: #e6a98d; }
+.candle-invitation h2 { font-size: clamp(2.55rem, 8vw, 4.6rem); }
+.candle-invitation > p:last-child { margin-top: .5rem; }
+
+.letter-paper {
+  position: relative;
+  width: min(100%, 37rem);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 265px;
+  padding: clamp(1.25rem, 5vw, 2.25rem) clamp(1.1rem, 5.8vw, 2.55rem) .65rem;
+  border: 1px solid #fbcfa1;
+  border-radius: 7px 8px 9px 7px;
+  background:
+    radial-gradient(ellipse at 49% 102%, #ffdb9a80, transparent 67%),
+    radial-gradient(ellipse at 48% 45%, #f7e0b5, #e3b983 70%, #bc8a64),
+    #e6be87;
+  color: #392522;
+  box-shadow: 0 5px 34px #140703c4, inset 0 0 14px #80513954, 0 0 45px #f0843540;
+  transform-origin: 50% 100%;
+}
+.letter-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: .34;
+  background: repeating-linear-gradient(4deg, #fff0 0 3px, #815d3d18 4px 5px, #fff0 6px 8px),
+    repeating-linear-gradient(93deg, #fff0 0 1px, #fff4d270 2px 3px, #fff0 4px 8px);
+  pointer-events: none;
+}
+.letter-paper.appearing { animation: lift-paper .85s cubic-bezier(.18,.66,.31,1) both; }
+.letter-paper.disappearing { animation: darken-paper .72s ease both; pointer-events: none; }
+@keyframes lift-paper { from { opacity: 0; transform: translateY(26px) scale(.98); filter: brightness(.4); } }
+@keyframes darken-paper { to { opacity: 0; transform: translateY(10px) scale(.99); filter: brightness(.15); } }
+
+.paper-content, .letter-nav { position: relative; }
+.paper-content .eyebrow { color: #74473c; font-size: .62rem; }
+.paper-content h2 {
+  margin: .55rem 0 .63rem;
+  font: 400 clamp(1.65rem, 6vw, 2.5rem)/1.03 var(--serif);
+  letter-spacing: -.035em;
+}
+.letter-pages { display: grid; }
+.letter-pages > div { grid-area: 1 / 1; }
+.letter-pages > div[hidden] { display: block !important; visibility: hidden; }
+.letter-pages p {
+  margin: 0;
+  font: 400 clamp(1.015rem, 3.9vw, 1.18rem)/1.51 var(--serif);
+}
+.letter-pages .signature { margin-top: .5rem; font-style: italic; font-size: 1.37em; }
+.letter-pages .revealing { animation: ink-in .7s ease both; }
+@keyframes ink-in { from { opacity: 0; transform: translateY(4px); } }
+
+.letter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: .52rem;
+  margin-top: .45rem;
+}
+.paper-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #9566479d;
+  border-radius: 50%;
+  color: #452821;
+  background: #ffedbc85;
+  font-size: 1.19rem;
+}
+.paper-button:hover:not(:disabled) { background: #fff3cd; }
+.paper-button:disabled { opacity: .36; }
+.paper-button:focus-visible { outline-color: #67442f; }
+.page-count { color: #674335; font-size: .71rem; letter-spacing: .07em; }
+
+.candle-set {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+.candle-table {
+  position: absolute;
+  width: min(143%, 51rem);
+  height: 76px;
+  bottom: 39px;
+  transform: perspective(500px) rotateX(33deg);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 41%, #9b4f2b99, #2c1a16b9 43%, transparent 72%);
+  opacity: max(.15, var(--light));
+  transition: opacity .66s;
+  pointer-events: none;
+}
+.candle-model {
+  position: relative;
+  display: block;
+  width: 120px;
+  height: 187px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+}
+.candle, .wax-puddle { position: absolute; left: 50%; transform: translateX(-50%); }
+.finale:not([data-state="lit"]) .candle,
+.finale:not([data-state="lit"]) .wax-puddle { filter: brightness(.43) saturate(.72); }
+.candle {
+  width: 65px;
+  height: var(--wax-height);
+  bottom: 14px;
+  border-radius: 6px 6px 34% 34% / 7px 7px 10px 10px;
+  background: linear-gradient(90deg, #7d3e16 0%, #ecab48 16%, #f8cb66 28%, #a45f24 63%, #66311d 91%, #632f17);
+  box-shadow: inset -3px 0 6px #53210e77, inset 0 -8px 15px #562717a8;
+  transition: filter .4s ease;
+}
+.wax-puddle {
+  width: 85px;
+  height: 15px;
+  bottom: 10px;
+  border-radius: 47% 53% 52% 48%;
+  background: radial-gradient(ellipse at 45% 29%, #e9ac49, #8d4d20 53%, #381d13 75%);
+  box-shadow: 0 5px 9px #0a0506b3;
+  scale: 1.28 1;
+}
+.wax-top, .wax-drips, .wick, .flame { position: absolute; }
+.wax-top {
+  inset: -6px 0 auto;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 54% 47%, #c1752a 7%, #fece69 37%, #ffdd83 54%, #a76125 75%);
+  box-shadow: 0 1px #ffdd784d, inset 0 1px 1px #ffe693;
+}
+.wax-drips {
+  inset: 3px 3px 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 46%, #0000 100%);
+}
+.wax-drips::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 7%;
+  width: 6px;
+  height: 41px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg, #fbc85f, #d99137 71%);
+  box-shadow: 10px -9px #e6a348, 19px 4px #f9b94e, 31px -5px #bd772e, 42px -15px #ae682c, 49px -1px #975722, 2px 1px 3px #6f370c61;
+}
+.wick {
+  left: calc(50% - 2px);
+  top: -12px;
+  width: 4px;
+  height: 14px;
+  rotate: 7deg;
+  border-radius: 4px;
+  background: linear-gradient(#1a1011 30%, #a54f20);
+}
+.flame {
+  left: 50%;
+  bottom: calc(100% + 9px);
+  height: 54px;
+  width: 24px;
+  translate: -50% 0;
+  transform-origin: center bottom;
+  border-radius: 62% 38% 53% 47% / 80% 64% 36% 20%;
+  background: radial-gradient(ellipse at 53% 83%, #d8d4ff 0%, #fffce5 25%, #fbd886 50%, #fd9b3f 71%, #dc462b 95%);
+  box-shadow: 0 0 15px 5px #ffaa475b, 0 0 42px 11px #fd752c66, 0 0 85px 18px #fa5c3133;
+  opacity: 0;
+  scale: .25 .15;
+  transition: opacity .3s, scale .35s;
+}
+.flame > span {
+  position: absolute;
+  inset: 64% 31% 0;
+  border-radius: 65%;
+  background: linear-gradient(#ffffffc2, #a3a6fa84 72%, #5a4f95a1);
+  filter: blur(1px);
+}
+.finale[data-state="lit"] .flame { opacity: 1; scale: 1; animation: flicker 1.4s infinite alternate; }
+@keyframes flicker {
+  0%, 100% { transform: rotate(-4deg) scale(.94, 1.03); }
+  30%, 84% { transform: rotate(6deg) scale(1.05, .96); }
+  64% { transform: rotate(-2deg) scale(.89, 1.07); }
+}
+.candle-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .15rem .4rem; }
+.candle-actions .action { font-size: .82rem; }
+.match-tools {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 187px;
+  z-index: 2;
+  pointer-events: none;
+}
+.matchbox {
+  position: absolute;
+  bottom: 17px;
+  left: clamp(5px, calc(10vw - 30px), 140px);
+  width: clamp(91px, 24vw, 119px);
+  height: 61px;
+  isolation: isolate;
+  transform: rotate(-6deg) skewX(-3deg);
+}
+.matchbox-drawer {
+  position: absolute;
+  inset: 7px -13px 4px 14px;
+  overflow: hidden;
+  border: 2px solid #a8835d;
+  border-radius: 2px;
+  background: #362519;
+  box-shadow: inset 0 3px 6px #140d0b, 0 6px 10px #0d0806b0;
+}
+.matchbox-drawer i {
+  position: absolute;
+  right: 3px;
+  top: 8px;
+  width: 23px;
+  height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(#e9c396, #9b6b43);
+}
+.matchbox-drawer i:nth-child(2) { top: 19px; right: 1px; }
+.matchbox-drawer i:nth-child(3) { top: 30px; right: 4px; }
+.matchbox-sleeve {
+  position: absolute;
+  inset: 0 0 0;
+  display: grid;
+  grid-template-rows: 1fr 19px;
+  overflow: hidden;
+  border-radius: 3px;
+  border: 1px solid #f1c492;
+  background: linear-gradient(130deg, #be854e, #efc791 35%, #aa7247 78%, #785034);
+  box-shadow: inset 0 1px 2px #fff1b4b0, 0 5px #543222, 0 9px 14px #0b0505b5;
+}
+.matchbox-label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 2px;
+  margin: 4px;
+  padding-inline: 4px;
+  border: 1px double #e0a36e;
+  font: 650 clamp(8px, 2.2vw, 11px)/1 var(--serif);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #ffddb0;
+  background: linear-gradient(140deg, #a33c32, #6c2426 72%);
+}
+.matchbox-label b { font-size: 14px; }
+.striker {
+  border-top: 1px solid #e8b078;
+  background:
+    radial-gradient(circle at 25% 37%, #deb295ad 0 12%, #fff0 25%) 0 0 / 4px 5px,
+    radial-gradient(circle at 73% 61%, #492521 0 18%, #fff0 35%) 1px 0 / 5px 4px,
+    linear-gradient(#7e5244, #492720);
+}
+.match-stick {
+  position: absolute;
+  left: var(--match-x, 24px);
+  top: var(--match-y, 80px);
+  width: 91px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  translate: -18px -23px;
+  rotate: 16deg;
+  transform-origin: 18px center;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.match-stick.held { cursor: grabbing; rotate: 11deg; }
+.match-stick.guided { transition: left .24s ease, top .24s ease; }
+.match-stick[data-state="lit"] { rotate: 8deg; }
+.match-stick > span { position: absolute; pointer-events: none; }
+.match-wood {
+  top: 20px;
+  left: 19px;
+  width: 58px;
+  height: 6px;
+  border-radius: 1px 2px 2px 1px;
+  background: linear-gradient(#f7d29d, #d9a568 37%, #996338 78%, #704526);
+  box-shadow: 0 2px 3px #100704;
+}
+.match-head {
+  left: 11px;
+  top: 17px;
+  width: 14px;
+  height: 12px;
+  border-radius: 70% 50% 45% 65% / 55% 55% 48% 47%;
+  background: radial-gradient(ellipse at 39% 28%, #e47767, #a6362d 46%, #562127 92%);
+  box-shadow: 0 2px 4px #1b0a08;
+}
+.match-stick[data-state="lit"] .match-head {
+  background: radial-gradient(ellipse at 45% 25%, #ffdf82, #d5642c 22%, #3a1415 75%);
+}
+.match-flame {
+  bottom: 50%;
+  left: 9px;
+  width: 18px;
+  height: 35px;
+  display: none;
+  transform-origin: center bottom;
+  border-radius: 62% 38% 53% 47% / 80% 64% 36% 20%;
+  background: radial-gradient(ellipse at 51% 85%, #c7c5ff, #fff8d9 28%, #ffd67b 55%, #ff952e 76%, #cb4421);
+  box-shadow: 0 0 20px 5px #ffaa4677, 0 0 48px 10px #ff783d34;
+}
+.match-stick[data-state="lit"] .match-flame { display: block; animation: flicker .48s infinite alternate; }
+.match-sparks {
+  top: 21px;
+  left: 17px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  opacity: 0;
+  background: #fff1b5;
+  box-shadow: 11px -8px #ffca69, -13px -6px #ffac44, 6px -15px #ffde94, -3px -12px #fff6c3;
+}
+.match-stick.igniting .match-sparks { animation: strike-sparks .32s ease-out; }
+@keyframes strike-sparks { 10% { opacity: 1; scale: .6; } 90% { opacity: 0; scale: 2; translate: 0 -14px; } }
+.finale.match-lit .wick { background: linear-gradient(#ffda9a, #602c21 42%, #a54f20); }
+.finale.match-on-wick .wick { box-shadow: 0 0 10px 2px #ff9b65; }
+.match-help {
+  margin: .1rem .4rem .35rem;
+  min-height: 3em;
+  max-width: 27rem;
+  text-align: center;
+  color: #e1c5b3;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.smoke {
+  width: 200px;
+  height: 174px;
+  position: absolute;
+  left: 50%;
+  bottom: 57px;
+  translate: -50% 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.noscript { padding: 1rem; margin: 0; background: #392624; }
+
+@media (max-height: 660px) and (min-width: 481px) {
+  .gate-heading h1 { font-size: 3.5rem; }
+  .padlock { width: min(100%, 19rem); margin-block: 1rem; }
+  .dial-arrow { min-height: 28px; }
+  .dial-window input { height: 33px; }
+  .candle-model, .match-tools { height: 176px; }
+}
+
+@media (max-width: 380px) {
+  .gate { padding-inline: .8rem; }
+  .lock-face { padding-inline: .95rem; }
+  .dials { gap: 6px; }
+  .finale-inner { width: calc(100vw - 1.5rem); }
+  .candle-actions .action { padding-inline: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+  </style>
+</head>
+<body>
+  <main>
+    <section id="gate" class="scene gate" aria-labelledby="gate-title">
+      <div class="gate-grain" aria-hidden="true"></div>
+      <div class="gate-inner">
+        <header class="gate-heading">
+          <p class="eyebrow">Dari Irul, untuk Icha</p>
+          <h1 id="gate-title">Gembok <em>kita.</em></h1>
+          <p class="gate-help" id="date-help">Putar angkanya ke tanggal jadian kita.</p>
+        </header>
+        <form id="date-form" novalidate>
+          <div class="padlock" id="padlock">
+            <div class="shackle" aria-hidden="true"></div>
+            <div class="lock-body">
+              <div class="lock-face">
+                <i class="screw upper-left" aria-hidden="true"></i>
+                <i class="screw upper-right" aria-hidden="true"></i>
+                <i class="screw lower-left" aria-hidden="true"></i>
+                <i class="screw lower-right" aria-hidden="true"></i>
+                <div class="engraving" aria-hidden="true">IRUL &amp; ICHA</div>
+                <div class="dials" id="dials" role="group" aria-label="Tanggal jadian enam digit" aria-describedby="date-help"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lock-actions">
+            <button class="action action-primary" id="unlock" type="submit">Buka gembok <span aria-hidden="true">↗</span></button>
+            <p id="lock-message" class="lock-message" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="fireworks" class="scene fireworks" aria-labelledby="fireworks-title" hidden>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="sky-vignette" aria-hidden="true"></div>
+      <div class="sr-only" aria-live="polite">
+        <h2 id="fireworks-title">Kembang api untuk Icha</h2>
+        <p id="fireworks-message"></p>
+      </div>
+      <button class="action skip" id="skip" type="button">Langsung ke kejutan <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="teaser" class="scene teaser" aria-labelledby="teaser-title" hidden>
+      <div class="teaser-light" aria-hidden="true"></div>
+      <div class="teaser-envelope" aria-hidden="true">
+        <span class="teaser-wax">I</span>
+      </div>
+      <i class="teaser-ember" aria-hidden="true"></i>
+      <div class="teaser-copy" id="teaser-copy" hidden>
+        <h2 id="teaser-title" tabindex="-1">Ada yang belum sempat aku bilang. <em>Aku tulis di surat ini.</em></h2>
+        <button class="action action-outline" id="find-light" type="button">Cari cahayanya <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="finale" class="scene finale" aria-labelledby="finale-title" data-state="unlit" hidden>
+      <div class="candle-room" aria-hidden="true"></div>
+      <div class="finale-inner">
+        <header class="candle-invitation" id="invitation">
+          <p class="eyebrow">Indonesia — Jepang</p>
+          <h2 id="finale-title" tabindex="-1">Satu lilin buat kita.</h2>
+          <p>Ada surat buat kamu, sayang.</p>
+        </header>
+        <article class="letter-paper" id="letter" aria-labelledby="letter-title" hidden>
+          <div class="paper-content">
+            <p class="eyebrow">Indonesia — Jepang</p>
+            <h2 id="letter-title" tabindex="-1">sayang, nanti ceritain lagi ya.</h2>
+            <div class="letter-pages" id="letter-pages">
+              <div><p>Kadang aku pengin banget denger suara kamu pas jam istirahat. Kamu baru sempat cerita sedikit, terus udah harus masuk lagi. Abis telepon ditutup, aku suka masih kepikiran sambungannya. Besok kalau kamu sempat, aku mau denger lagi. Bahkan kalau ceritanya cuma soal makan siang.</p></div>
+              <div hidden><p>Aku juga lagi belajar bilang “aku kangen” dengan lebih jujur. Kadang keluarnya malah “kapan bisa telepon?”, padahal aku tahu kamu baru pulang lembur dan masih harus ngurus semuanya sendiri. Kalau tenaga kamu malam ini tinggal cukup buat mandi lalu tidur, tidur aja, sayang. Aku bisa cerita besok. ngga ih aku kangen gimanaaa?</p></div>
+              <div hidden><p>Pas kita ketemu nanti, aku pengin ngobrol sama kamu sambil makan. Aku bisa lihat muka kamu pas lagi nahan ketawa, kamu bisa nyela ceritaku sesukanya, dan kalau makanan datang di tengah obrolan, kita bisa lanjut habis suapan pertama. Hal biasa begitu yang akhir-akhir ini sering aku bayangin.</p></div>
+              <div hidden>
+                <p>Selamat enam bulan, Sayangku. Aku sayang kamu. Kalau baru sempat buka ini setelah pulang kerja, makan dulu ya. Habis itu, kalau masih pengin cerita, aku dengerin.</p>
+                <p class="signature">I love u sayangku</p>
+              </div>
+            </div>
+          </div>
+          <nav class="letter-nav" aria-label="Halaman surat">
+            <button class="paper-button" id="letter-back" type="button" aria-label="Halaman sebelumnya" disabled>←</button>
+            <span class="page-count" id="page-count" aria-live="polite">1 / 4</span>
+            <button class="paper-button" id="letter-next" type="button" aria-label="Halaman berikutnya">→</button>
+          </nav>
+        </article>
+        <div class="candle-set">
+          <div class="candle-table" aria-hidden="true"></div>
+          <canvas class="smoke" id="smoke" aria-hidden="true"></canvas>
+          <div class="candle-model" id="candle-model" aria-hidden="true">
+            <span class="wax-puddle" aria-hidden="true"></span>
+            <span class="candle" aria-hidden="true">
+              <span class="wax-top"></span>
+              <span class="wax-drips"></span>
+              <span class="wick"></span>
+              <span class="flame"><span></span></span>
+            </span>
+          </div>
+          <div id="match-tools" class="match-tools">
+            <div class="matchbox" id="matchbox" aria-hidden="true">
+              <div class="matchbox-drawer"><i></i><i></i><i></i></div>
+              <div class="matchbox-sleeve">
+                <span class="matchbox-label">Korek api <b>✦</b></span>
+                <div class="striker" id="striker"></div>
+              </div>
+            </div>
+            <button class="match-stick" id="match-stick" type="button" aria-label="Gesek batang korek" aria-describedby="match-help">
+              <span class="match-wood" aria-hidden="true"></span>
+              <span class="match-head" aria-hidden="true"></span>
+              <span class="match-flame" aria-hidden="true"></span>
+              <span class="match-sparks" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="match-help" id="match-help">Gesek kepala korek di sisi kasar kotak, lalu seret apinya ke sumbu.</p>
+          <div class="candle-actions">
+            <button class="action action-outline" id="candle-toggle" type="button" hidden>Ambil korek lagi</button>
+            <button class="action action-outline" id="extra-time" type="button" hidden>Tambah waktu baca</button>
+            <button class="action action-quiet" id="done-reading" type="button" hidden>Sudah selesai baca</button>
+            <button class="action action-quiet" id="restart" type="button" hidden>Ulang dari awal <span aria-hidden="true">↺</span></button>
+          </div>
+          <p id="candle-status" class="sr-only" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <audio id="background-music" preload="none" loop></audio>
+  <button class="action music-toggle" id="music-toggle" type="button" aria-controls="background-music" hidden>Putar musik</button>
+  <noscript><p class="noscript">Nyalakan JavaScript di browser untuk membuka gembok dan suratnya.</p></noscript>
+  <script>
+'use strict';
+
+const ANNIVERSARY_CODE = '070626'; // Format DDMMYY.
+const MUSIC_FILE = './music.mp3';
+const $ = id => document.getElementById(id);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const between = (min, max) => min + Math.random() * (max - min);
+
+const gate = $('gate');
+const padlock = $('padlock');
+const lockMessage = $('lock-message');
+const unlockButton = $('unlock');
+const fireworksScene = $('fireworks');
+const teaser = $('teaser');
+const finale = $('finale');
+const digits = [];
+let unlocking = false;
+
+const music = $('background-music');
+const musicToggle = $('music-toggle');
+let musicPausedByChoice = false;
+music.volume = .28;
+
+function updateMusicLabel() {
+  musicToggle.textContent = music.paused ? 'Putar musik' : 'Jeda musik';
+}
+
+function playMusic() {
+  if (music.error) return;
+  if (!music.getAttribute('src')) music.src = MUSIC_FILE;
+  music.play().catch(error => {
+    if (error.name === 'NotAllowedError' && unlocking && !music.error) {
+      musicToggle.hidden = false;
+      updateMusicLabel();
+    }
+  });
+}
+
+music.addEventListener('loadedmetadata', () => {
+  musicToggle.hidden = !unlocking;
+  updateMusicLabel();
+});
+music.addEventListener('error', () => { musicToggle.hidden = true; });
+music.addEventListener('play', updateMusicLabel);
+music.addEventListener('pause', updateMusicLabel);
+musicToggle.addEventListener('click', () => {
+  musicPausedByChoice = !music.paused;
+  if (musicPausedByChoice) music.pause();
+  else playMusic();
+});
+
+function setDigit(input, value, direction = 0) {
+  input.value = String(value);
+  input.setAttribute('aria-valuenow', input.value);
+  if (direction && !reducedMotion.matches) {
+    input.getAnimations().forEach(animation => animation.cancel());
+    input.animate([
+      { transform: 'translateY(' + (direction > 0 ? '70%' : '-70%') + ')', opacity: .2 },
+      { transform: 'translateY(0)', opacity: 1 }
+    ], { duration: 170, easing: 'cubic-bezier(.2,.75,.3,1)' });
+  }
+  lockMessage.textContent = '';
+}
+
+function turnDial(input, step) {
+  if (unlocking) return;
+  setDigit(input, (Number(input.value) + step + 10) % 10, step);
+  if (document.activeElement === input) input.select();
+}
+
+function createDial(index, datePart, ordinal) {
+  const dial = document.createElement('div');
+  dial.className = 'dial';
+  const input = document.createElement('input');
+  const label = 'Angka ' + ordinal + ' untuk ' + datePart.toLowerCase();
+  input.id = 'digit-' + (index + 1);
+  input.type = 'text';
+  input.inputMode = 'numeric';
+  input.autocomplete = 'off';
+  input.maxLength = 1;
+  input.setAttribute('role', 'spinbutton');
+  input.setAttribute('aria-label', label);
+  input.setAttribute('aria-valuemin', '0');
+  input.setAttribute('aria-valuemax', '9');
+  setDigit(input, 0);
+  digits.push(input);
+
+  const windowFrame = document.createElement('div');
+  windowFrame.className = 'dial-window';
+  windowFrame.append(input);
+  const makeArrow = (step, icon, action) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'dial-arrow';
+    button.textContent = icon;
+    button.setAttribute('aria-label', action + ' ' + label.toLowerCase());
+    button.setAttribute('aria-controls', input.id);
+    button.addEventListener('click', () => turnDial(input, step));
+    return button;
+  };
+  dial.append(makeArrow(1, '▴', 'Naikkan'), windowFrame, makeArrow(-1, '▾', 'Turunkan'));
+
+  input.addEventListener('focus', () => input.select());
+  input.addEventListener('click', () => input.select());
+  input.addEventListener('input', () => {
+    const value = input.value.replace(/\D/g, '').slice(-1);
+    setDigit(input, value || '0');
+    if (value) digits[index + 1]?.focus();
+    else input.select();
+  });
+  input.addEventListener('keydown', event => {
+    if (/^\d$/.test(event.key) && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      setDigit(input, event.key);
+      if (digits[index + 1]) digits[index + 1].focus();
+      else input.select();
+    }
+    if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      turnDial(input, event.key === 'ArrowUp' ? 1 : -1);
+    }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      digits[index + (event.key === 'ArrowLeft' ? -1 : 1)]?.focus();
+    }
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      $('date-form').requestSubmit();
+    }
+  });
+  input.addEventListener('paste', event => {
+    const pasted = event.clipboardData?.getData('text').replace(/\D/g, '') || '';
+    if (!pasted) return;
+    event.preventDefault();
+    const code = pasted.length === 8 ? pasted.slice(0, 4) + pasted.slice(-2) : pasted;
+    const start = code.length >= digits.length ? 0 : index;
+    [...code].slice(0, digits.length - start).forEach((digit, offset) => setDigit(digits[start + offset], digit));
+    digits[Math.min(start + code.length, digits.length - 1)].focus();
+  });
+  return dial;
+}
+
+for (const [groupIndex, datePart] of ['Hari', 'Bulan', 'Tahun'].entries()) {
+  const group = document.createElement('div');
+  group.className = 'dial-group';
+  const label = document.createElement('span');
+  label.className = 'dial-label';
+  label.textContent = datePart;
+  label.setAttribute('aria-hidden', 'true');
+  const pair = document.createElement('div');
+  pair.className = 'dial-pair';
+  pair.append(createDial(groupIndex * 2, datePart, 'pertama'), createDial(groupIndex * 2 + 1, datePart, 'kedua'));
+  group.append(label, pair);
+  $('dials').append(group);
+}
+
+$('date-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (unlocking) return;
+  if (digits.map(input => input.value).join('') !== ANNIVERSARY_CODE) {
+    padlock.classList.remove('incorrect');
+    void padlock.offsetWidth;
+    padlock.classList.add('incorrect');
+    lockMessage.textContent = 'Belum pas, sayang. Cek hari, bulan, dan dua angka terakhir tahunnya.';
+    return;
+  }
+  unlocking = true;
+  if (musicPausedByChoice) musicToggle.hidden = music.readyState < 1;
+  else playMusic();
+  unlockButton.disabled = true;
+  $('dials').inert = true;
+  lockMessage.textContent = 'Kebuka.';
+  padlock.classList.add('released');
+  gate.classList.add('closing');
+  window.setTimeout(showFireworks, reducedMotion.matches ? 0 : 970);
+});
+
+function showFireworks() {
+  gate.hidden = true;
+  fireworksScene.classList.remove('ending');
+  $('skip').disabled = false;
+  fireworksScene.hidden = false;
+  window.scrollTo(0, 0);
+  $('skip').focus({ preventScroll: true });
+  playFireworks();
+}
+
+let fireworkCleanup = () => {};
+
+function showTeaser(origin) {
+  if (fireworksScene.hidden || fireworksScene.classList.contains('ending')) return;
+  fireworkCleanup();
+  fireworksScene.classList.add('ending');
+  $('skip').disabled = true;
+  const quiet = reducedMotion.matches;
+  window.setTimeout(() => {
+    fireworksScene.hidden = true;
+    $('teaser-copy').hidden = true;
+    teaser.style.setProperty('--ember-start-x', (origin?.x ?? 57) + '%');
+    teaser.style.setProperty('--ember-start-y', (origin?.y ?? 22) + '%');
+    teaser.hidden = false;
+    window.scrollTo(0, 0);
+    window.setTimeout(() => {
+      $('teaser-copy').hidden = false;
+      $('teaser-title').focus({ preventScroll: true });
+    }, quiet ? 0 : 2100);
+  }, quiet ? 0 : 460);
+}
+
+function showCandle() {
+  if (teaser.hidden) return;
+  teaser.hidden = true;
+  finale.hidden = false;
+  window.scrollTo(0, 0);
+  prepareMatch();
+  $('finale-title').focus({ preventScroll: true });
+}
+
+$('skip').addEventListener('click', () => showTeaser());
+$('find-light').addEventListener('click', showCandle);
+
+const invitation = $('invitation');
+const invitationLine = invitation.querySelector('p:last-child');
+const candleIntroduction = invitationLine.textContent;
+const letter = $('letter');
+const pages = [...$('letter-pages').children];
+const candleModel = $('candle-model');
+const wick = candleModel.querySelector('.wick');
+const candleToggle = $('candle-toggle');
+const matchTools = $('match-tools');
+const matchStick = $('match-stick');
+const striker = $('striker');
+const matchHelp = $('match-help');
+const extraTime = $('extra-time');
+const doneReading = $('done-reading');
+const previousPage = $('letter-back');
+const nextPage = $('letter-next');
+const restart = $('restart');
+const candleStatus = $('candle-status');
+let currentPage = 0;
+let pageSeconds = 0;
+let maxMelt = 0;
+let addedSeconds = 0;
+let readingFrame, smokeFrame, hideLetterTimer;
+let matchTimer, guideTimer, drag, matchPoint, suppressClick = false, matchGuided = false;
+const readingSamples = new Map();
+const wordCounts = pages.map(page => page.textContent.trim().split(/\s+/).length);
+const totalWords = wordCounts.reduce((sum, count) => sum + count, 0);
+
+function setBurn(progress, light) {
+  finale.style.setProperty('--wax-height', (112 - 97 * progress).toFixed(1) + 'px');
+  finale.style.setProperty('--light', light.toFixed(3));
+}
+
+function localBox(element) {
+  const stage = matchTools.getBoundingClientRect();
+  const box = element.getBoundingClientRect();
+  return { left: box.left - stage.left, top: box.top - stage.top, width: box.width, height: box.height };
+}
+
+function moveMatch(x, y) {
+  matchPoint = { x, y };
+  matchStick.style.setProperty('--match-x', x + 'px');
+  matchStick.style.setProperty('--match-y', y + 'px');
+}
+
+function restMatch() {
+  const box = localBox(striker);
+  moveMatch(box.left + box.width * .26, box.top - 53);
+}
+
+function resetMatch() {
+  clearTimeout(matchTimer);
+  clearTimeout(guideTimer);
+  const pointer = drag?.id;
+  drag = null;
+  if (pointer !== undefined && matchStick.hasPointerCapture(pointer)) matchStick.releasePointerCapture(pointer);
+  matchGuided = false;
+  suppressClick = false;
+  matchStick.classList.remove('held', 'guided', 'igniting');
+  matchStick.dataset.state = 'idle';
+  matchStick.setAttribute('aria-label', 'Gesek batang korek');
+  finale.classList.remove('match-lit', 'match-on-wick');
+}
+
+function prepareMatch() {
+  if (finale.dataset.state === 'lit') return;
+  cancelAnimationFrame(smokeFrame);
+  clearSmoke();
+  resetMatch();
+  finale.dataset.state = 'unlit';
+  $('finale-title').textContent = 'Satu lilin buat kita.';
+  invitationLine.textContent = candleIntroduction;
+  invitation.hidden = false;
+  candleToggle.hidden = true;
+  restart.hidden = true;
+  matchTools.hidden = false;
+  matchHelp.hidden = false;
+  matchHelp.textContent = 'Gesek kepala korek di sisi kasar kotak, lalu seret apinya ke sumbu.';
+  setBurn(0, 0);
+  restMatch();
+}
+
+function strikeMatch() {
+  if (matchStick.dataset.state === 'lit') return;
+  matchStick.dataset.state = 'lit';
+  matchStick.classList.add('igniting');
+  matchStick.setAttribute('aria-label', 'Arahkan api ke sumbu lilin');
+  finale.classList.add('match-lit');
+  setBurn(0, .22);
+  matchHelp.textContent = 'Arahkan apinya ke sumbu, lalu lepas saat sumbunya berpendar.';
+  candleStatus.textContent = 'Korek menyala. Seret apinya ke sumbu atau tekan Enter pada batang korek.';
+  matchTimer = window.setTimeout(() => {
+    resetMatch();
+    restMatch();
+    setBurn(0, 0);
+    matchHelp.textContent = 'Koreknya padam. Gesek batang baru di sisi kasar kotak.';
+    candleStatus.textContent = 'Batang korek baru sudah siap.';
+  }, 16000);
+}
+
+function overStriker(point, box) {
+  return point.x >= box.left - 9 && point.x <= box.left + box.width + 9
+    && point.y >= box.top - 8 && point.y <= box.top + box.height + 8;
+}
+
+function rubMatch(from, to, box) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 7));
+  for (let i = 1; i <= steps; i++) {
+    const point = { x: from.x + dx * i / steps, y: from.y + dy * i / steps };
+    if (overStriker(point, box)) drag.friction += Math.abs(dx) / steps;
+    else drag.friction = 0;
+    if (drag.friction >= 18) {
+      strikeMatch();
+      return;
+    }
+  }
+}
+
+function matchTouchesWick(point) {
+  const target = localBox(wick);
+  const dx = Math.abs(point.x - target.left - target.width / 2);
+  const dy = point.y - target.top;
+  return dx < 24 && dy > -19 && dy < 40;
+}
+
+matchStick.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0 || matchGuided) return;
+  suppressClick = false;
+  const stage = matchTools.getBoundingClientRect();
+  drag = { id: event.pointerId, offsetX: event.clientX - stage.left - matchPoint.x,
+    offsetY: event.clientY - stage.top - matchPoint.y, traveled: 0, friction: 0 };
+  matchStick.setPointerCapture(event.pointerId);
+  matchStick.classList.add('held');
+});
+
+matchStick.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const stage = matchTools.getBoundingClientRect();
+  const from = matchPoint;
+  moveMatch(clamp(event.clientX - stage.left - drag.offsetX, 8, stage.width - 8),
+    clamp(event.clientY - stage.top - drag.offsetY, -25, stage.height + 16));
+  drag.traveled += Math.hypot(matchPoint.x - from.x, matchPoint.y - from.y);
+  if (matchStick.dataset.state === 'idle') rubMatch(from, matchPoint, localBox(striker));
+  finale.classList.toggle('match-on-wick', matchStick.dataset.state === 'lit' && matchTouchesWick(matchPoint));
+});
+
+function releaseMatch(event) {
+  if (drag?.id !== event.pointerId) return;
+  suppressClick = drag.traveled >= 6 || event.type === 'pointercancel';
+  drag = null;
+  matchStick.classList.remove('held');
+  finale.classList.remove('match-on-wick');
+  if (matchStick.dataset.state === 'idle') restMatch();
+  else if (event.type === 'pointerup' && suppressClick && matchTouchesWick(matchPoint)) {
+    guideTimer = window.setTimeout(lightCandle, 0);
+  }
+}
+
+matchStick.addEventListener('pointerup', releaseMatch);
+matchStick.addEventListener('pointercancel', releaseMatch);
+matchStick.addEventListener('lostpointercapture', releaseMatch);
+
+matchStick.addEventListener('click', event => {
+  if ((event.detail && suppressClick) || matchGuided || finale.dataset.state !== 'unlit') return;
+  matchGuided = true;
+  matchStick.classList.add('guided');
+  const delay = reducedMotion.matches ? 0 : 240;
+  if (matchStick.dataset.state === 'idle') {
+    const box = localBox(striker);
+    const y = box.top + box.height * .55;
+    moveMatch(box.left + box.width * .18, y);
+    guideTimer = window.setTimeout(() => {
+      moveMatch(box.left + box.width * .7, y);
+      guideTimer = window.setTimeout(() => {
+        strikeMatch();
+        matchStick.classList.remove('guided');
+        matchGuided = false;
+      }, delay);
+    }, delay);
+  } else {
+    const target = localBox(wick);
+    moveMatch(target.left + target.width / 2, target.top + 12);
+    guideTimer = window.setTimeout(lightCandle, delay);
+  }
+});
+
+window.addEventListener('resize', () => {
+  if (!finale.hidden && !matchTools.hidden && !drag && matchStick.dataset.state === 'idle' && !matchGuided) restMatch();
+});
+
+function readingSeconds(page) {
+  const samples = [...readingSamples.values()];
+  const speed = samples.length ? samples.reduce((sum, sample) => sum + sample, 0) / samples.length : 60 / 165;
+  return clamp(wordCounts[page] * speed + 6, 15, 55);
+}
+
+function changePage(index, fromControl = false) {
+  currentPage = index;
+  pageSeconds = 0;
+  addedSeconds = 0;
+  pages.forEach((page, pageIndex) => {
+    const visible = pageIndex === index;
+    page.hidden = !visible;
+    page.inert = !visible;
+    page.classList.remove('revealing');
+  });
+  const page = pages[index];
+  void page.offsetWidth;
+  page.classList.add('revealing');
+  if (fromControl) {
+    page.tabIndex = -1;
+    page.focus({ preventScroll: true });
+  }
+  previousPage.disabled = index === 0;
+  const isLast = index === pages.length - 1;
+  nextPage.disabled = isLast;
+  extraTime.hidden = !isLast;
+  doneReading.hidden = !isLast;
+  $('page-count').textContent = (index + 1) + ' / ' + pages.length;
+}
+
+function trackReading() {
+  let last;
+  function tick(now) {
+    if (finale.dataset.state !== 'lit') return;
+    if (!document.hidden && last) pageSeconds += Math.min((now - last) / 1000, .12);
+    last = now;
+    const isLast = currentPage === pages.length - 1;
+    const pace = readingSeconds(currentPage) + addedSeconds;
+    const previousWords = wordCounts.slice(0, currentPage).reduce((sum, count) => sum + count, 0);
+    const readFraction = clamp(pageSeconds / pace, 0, isLast ? 1 : .83);
+    const burn = (previousWords + wordCounts[currentPage] * readFraction) / totalWords;
+    maxMelt = Math.max(burn * .93, maxMelt);
+    setBurn(maxMelt, 1 - maxMelt * .23);
+    if (isLast && pageSeconds >= pace) putOutCandle();
+    else readingFrame = requestAnimationFrame(tick);
+  }
+  readingFrame = requestAnimationFrame(tick);
+}
+
+function lightCandle() {
+  if (finale.dataset.state !== 'unlit' || matchStick.dataset.state !== 'lit') return;
+  clearTimeout(hideLetterTimer);
+  cancelAnimationFrame(smokeFrame);
+  clearSmoke();
+  resetMatch();
+  readingSamples.clear();
+  maxMelt = 0;
+  finale.dataset.state = 'lit';
+  invitation.hidden = true;
+  restart.hidden = true;
+  candleToggle.hidden = true;
+  matchTools.hidden = true;
+  matchHelp.hidden = true;
+  letter.inert = false;
+  letter.hidden = false;
+  letter.classList.remove('disappearing');
+  letter.classList.add('appearing');
+  setBurn(0, 1);
+  changePage(0);
+  $('letter-title').focus({ preventScroll: true });
+  candleStatus.textContent = 'Lilin menyala. Surat sudah bisa dibaca.';
+  trackReading();
+}
+
+function putOutCandle() {
+  if (finale.dataset.state !== 'lit') return;
+  cancelAnimationFrame(readingFrame);
+  finale.dataset.state = 'out';
+  setBurn(1, 0);
+  letter.inert = true;
+  letter.classList.remove('appearing');
+  letter.classList.add('disappearing');
+  extraTime.hidden = true;
+  doneReading.hidden = true;
+  showSmoke();
+  hideLetterTimer = window.setTimeout(() => {
+    letter.hidden = true;
+    $('finale-title').textContent = 'Lilin sudah padam.';
+    invitationLine.textContent = 'Kalau kangen, nyalain lagi ya, sayang.';
+    invitation.hidden = false;
+    candleToggle.hidden = false;
+    restart.hidden = false;
+    candleToggle.focus({ preventScroll: true });
+    candleStatus.textContent = 'Lilin padam dan surat tertutup.';
+  }, reducedMotion.matches ? 0 : 730);
+}
+
+previousPage.addEventListener('click', () => changePage(currentPage - 1, true));
+nextPage.addEventListener('click', () => {
+  if (pageSeconds >= wordCounts[currentPage] * .19) {
+    readingSamples.set(currentPage, clamp(pageSeconds / wordCounts[currentPage], .22, .71));
+  }
+  changePage(currentPage + 1, true);
+});
+candleToggle.addEventListener('click', () => {
+  prepareMatch();
+  matchStick.focus({ preventScroll: true });
+});
+extraTime.addEventListener('click', () => {
+  addedSeconds += 20;
+  candleStatus.textContent = 'Waktu baca ditambah 20 detik.';
+});
+doneReading.addEventListener('click', putOutCandle);
+
+// Handle a deliberate tap even if the browser suppresses the click after a drag.
+let paperTap;
+finale.addEventListener('touchstart', event => {
+  const button = event.target.closest('.paper-button, .candle-actions button');
+  const touch = event.touches[0];
+  paperTap = button && event.touches.length === 1
+    ? { button, id: touch.identifier, x: touch.clientX, y: touch.clientY } : null;
+}, { passive: true });
+
+finale.addEventListener('touchend', event => {
+  if (!paperTap) return;
+  const { button, id, x, y } = paperTap;
+  paperTap = null;
+  const touch = Array.from(event.changedTouches).find(point => point.identifier === id);
+  if (!event.cancelable || !touch || Math.hypot(touch.clientX - x, touch.clientY - y) > 12 ||
+      !button.contains(document.elementFromPoint(touch.clientX, touch.clientY))) return;
+  event.preventDefault();
+  button.click();
+}, { passive: false });
+
+finale.addEventListener('touchcancel', () => { paperTap = null; });
+
+function clearSmoke() {
+  const smoke = $('smoke');
+  smoke.getContext('2d').clearRect(0, 0, smoke.width, smoke.height);
+}
+
+function showSmoke() {
+  if (reducedMotion.matches) return;
+  const canvas = $('smoke');
+  const ctx = canvas.getContext('2d');
+  const box = canvas.getBoundingClientRect();
+  const wickBox = wick.getBoundingClientRect();
+  const density = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(box.width * density);
+  canvas.height = Math.round(box.height * density);
+  ctx.setTransform(density, 0, 0, density, 0, 0);
+  const originX = wickBox.left + wickBox.width / 2 - box.left;
+  const originY = wickBox.top - box.top;
+  const puffs = Array.from({ length: 36 }, (_, i) => ({
+    delay: i * .025, spread: between(-15, 15), phase: between(-.95, .95),
+    rise: between(32, 65), size: between(2, 4.5)
+  }));
+  const start = performance.now();
+  function drift(now) {
+    const age = (now - start) / 1000;
+    ctx.clearRect(0, 0, box.width, box.height);
+    for (const puff of puffs) {
+      const t = age - puff.delay;
+      if (t <= 0 || t >= 2.75) continue;
+      const x = originX + Math.sin(t * 3.4 + puff.phase) * t * 8 + puff.spread * t * .43;
+      const y = originY - t * puff.rise;
+      const radius = puff.size + t * 9;
+      const fade = .16 * Math.sin(Math.PI * t / 2.75) * (1 - puff.delay / 1.5);
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+      gradient.addColorStop(0, 'rgba(212,197,189,' + fade + ')');
+      gradient.addColorStop(1, 'rgba(153,142,147,0)');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+    }
+    if (age < 3.7) smokeFrame = requestAnimationFrame(drift);
+  }
+  smokeFrame = requestAnimationFrame(drift);
+}
+
+restart.addEventListener('click', () => {
+  clearTimeout(hideLetterTimer);
+  cancelAnimationFrame(readingFrame);
+  cancelAnimationFrame(smokeFrame);
+  clearSmoke();
+  resetMatch();
+  finale.hidden = true;
+  finale.dataset.state = 'unlit';
+  $('finale-title').textContent = 'Satu lilin buat kita.';
+  invitationLine.textContent = candleIntroduction;
+  restart.hidden = true;
+  setBurn(0, 0);
+  digits.forEach(input => setDigit(input, 0));
+  unlocking = false;
+  music.pause();
+  if (music.readyState >= 1) music.currentTime = 0;
+  musicToggle.hidden = true;
+  unlockButton.disabled = false;
+  $('dials').inert = false;
+  gate.classList.remove('closing');
+  padlock.classList.remove('released', 'incorrect');
+  gate.hidden = false;
+  window.scrollTo(0, 0);
+  digits[0].focus({ preventScroll: true });
+});
+
+function playFireworks() {
+  const canvas = $('sky');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const message = $('fireworks-message');
+  const background = document.createElement('canvas');
+  const sky = background.getContext('2d', { alpha: false });
+  const mask = document.createElement('canvas');
+  const ink = mask.getContext('2d', { willReadFrequently: true });
+  const colors = ['#fff1c6', '#ffd27a', '#ff9b57', '#ff679c', '#c58bff', '#89bdff', '#7af0d0', '#e66862'];
+  const smokeColor = '#a0817d';
+  const sessions = [
+    { label: 'I LOVE YOU SAYANGKU', lines: ['I LOVE YOU', 'SAYANGKU'], color: 3, palette: [3, 1, 4, 2, 7] },
+    { label: 'HAPPY ANNIVERSARY KE 6', lines: ['HAPPY ANNIVERSARY', 'KE 6'],
+      narrow: ['HAPPY', 'ANNIVERSARY', 'KE 6'], color: 1, palette: [1, 5, 2, 6, 0] }
+  ];
+  const sessionLength = 13700;
+  const patternBurstTime = 2600;
+  const formationSeconds = .74;
+  const readSeconds = 5.25;
+  const dissolveStart = formationSeconds + readSeconds;
+  const patternLifetime = dissolveStart + 1.6;
+  const type = {
+    peony: { count: 1, speed: 1, gravity: 67, life: 2.1, drag: 1.48, shed: .26, crackle: .20 },
+    willow: { count: .86, speed: .84, gravity: 82, life: 3.1, drag: 1.24, shed: .67, crackle: .12 },
+    ring: { count: .76, speed: 1.12, gravity: 60, life: 1.9, drag: 1.48, shed: .24, crackle: .12 },
+    crackle: { count: 1.18, speed: .92, gravity: 66, life: 1.9, drag: 1.64, shed: .31, crackle: .65 }
+  };
+  const styles = ['peony', 'willow', 'ring', 'crackle', 'peony'];
+  const volleys = [
+    [10, 5], [370, 4], [700, 5], [1040, 5], [1410, 5], [1810, 5], [2200, 4],
+    [2670, 4], [3140, 3], [3610, 4], [4100, 4], [4570, 4], [4960, 5],
+    [5450, 4], [5840, 5], [6240, 6], [6590, 6], [6920, 8], [7200, 7],
+    [7550, 8], [7910, 9], [8340, 7]
+  ];
+  const trailLevels = [.12, .27, .51, .83];
+  const trailBins = colors.flatMap(() => trailLevels.map(() => ({ path: null })));
+  const turn = Math.PI * 2;
+  let width, height, scale, compact;
+  let pattern, plan, shotIndex = 0, announced = -1;
+  let clock = 0, last = 0, frame;
+  let rockets = [], stars = [], embers = [], letters = [], smoke = [], flashes = [];
+
+  function glowSprite(color) {
+    const sprite = document.createElement('canvas');
+    sprite.width = sprite.height = 80;
+    const brush = sprite.getContext('2d');
+    const gradient = brush.createRadialGradient(40, 40, 0, 40, 40, 40);
+    gradient.addColorStop(0, color);
+    gradient.addColorStop(.24, color + '8a');
+    gradient.addColorStop(.63, color + '26');
+    gradient.addColorStop(1, color + '00');
+    brush.fillStyle = gradient;
+    brush.fillRect(0, 0, 80, 80);
+    return sprite;
+  }
+
+  const glow = colors.map(glowSprite);
+  const smokeSprite = glowSprite(smokeColor);
+
+  function bloom(sprite, x, y, radius, alpha) {
+    ctx.globalAlpha = clamp(alpha, 0, 1);
+    ctx.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  function paintSky() {
+    const night = sky.createLinearGradient(0, 0, 0, height);
+    night.addColorStop(0, '#050710');
+    night.addColorStop(.59, '#0e101a');
+    night.addColorStop(.86, '#30202a');
+    night.addColorStop(1, '#080a12');
+    sky.fillStyle = night;
+    sky.fillRect(0, 0, width, height);
+    for (let i = 0; i < 112; i++) {
+      sky.globalAlpha = between(.09, .38);
+      sky.fillStyle = '#ebdefb';
+      sky.fillRect(Math.random() * width, Math.random() * height * .8, between(.45, 1.3), between(.45, 1.3));
+    }
+    sky.globalAlpha = 1;
+    const horizon = height * .86;
+    sky.fillStyle = '#141421';
+    sky.beginPath();
+    sky.moveTo(0, height);
+    for (let x = 0; x <= width + 18; x += 18) {
+      sky.lineTo(x, horizon - Math.abs(Math.sin(x * .009) * Math.cos(x * .001)) * height * .062);
+    }
+    sky.lineTo(width, height);
+    sky.fill();
+    for (let x = -3; x < width;) {
+      const w = between(13, 54);
+      const y = horizon + height * .025 - between(height * .019, height * .094);
+      sky.fillStyle = Math.random() > .62 ? '#10111b' : '#0a0b14';
+      sky.fillRect(x, y, w, height - y);
+      sky.fillStyle = '#ad805b';
+      for (let row = y + 7; row < height * .867; row += 7) {
+        for (let col = x + 3; col < x + w - 2; col += 6) {
+          if (Math.random() < .13) {
+            sky.globalAlpha = between(.10, .29);
+            sky.fillRect(col, row, 1.6, 2);
+          }
+        }
+      }
+      sky.globalAlpha = 1;
+      x += w + between(1, 6);
+    }
+  }
+
+  function makePattern(session) {
+    mask.width = width;
+    mask.height = height;
+    const lines = compact && session.narrow ? session.narrow : session.lines;
+    const font = size => '900 ' + size + 'px Arial, sans-serif';
+    ink.font = font(100);
+    const longest = Math.max(...lines.map(line => ink.measureText(line).width));
+    const size = Math.min(Math.min(width * .89, 1180) / longest * 100, height * .118, 117);
+    const pitch = size * 1.07;
+    const start = height * .455 - (lines.length - 1) * pitch / 2;
+    const step = clamp(Math.round(size / (compact ? 17 : 19)), 3, 6);
+    ink.font = font(size);
+    ink.textAlign = 'center';
+    ink.textBaseline = 'middle';
+    ink.fillStyle = '#fff';
+    return lines.flatMap((line, row) => {
+      const y = start + row * pitch;
+      ink.clearRect(0, 0, width, height);
+      ink.fillText(line, width / 2, y);
+      const lineWidth = ink.measureText(line).width;
+      const slices = Math.ceil(lineWidth / (compact ? 111 : 184));
+      const sliceWidth = lineWidth / slices;
+      const left = (width - lineWidth) / 2;
+      const top = Math.max(0, Math.floor(y - size * .65));
+      const bottom = Math.min(height, Math.ceil(y + size * .65));
+      const pixels = ink.getImageData(0, top, width, bottom - top).data;
+      const shells = Array.from({ length: slices }, (_, index) => ({
+        x: left + (index + .5) * sliceWidth,
+        y: y - size * .12,
+        points: []
+      }));
+      for (let py = top; py < bottom; py += step) {
+        for (let px = Math.floor(left); px < left + lineWidth; px += step) {
+          if (pixels[((py - top) * width + px) * 4 + 3] < 120) continue;
+          const index = Math.min(slices - 1, Math.max(0, Math.floor((px - left) / sliceWidth)));
+          shells[index].points.push({
+            x: px + between(-.26, .26) * step, y: py + between(-.24, .24) * step,
+            radius: between(.76, step * .41), phase: between(0, turn), fade: between(.85, 1.25),
+            release: between(0, .3), fall: between(44, 79), wind: between(-15, 15),
+            core: Math.random() > .43
+          });
+        }
+      }
+      return shells.filter(shell => shell.points.length);
+    });
+  }
+
+  function makePlan() {
+    return sessions.flatMap((session, index) => {
+      const offset = index * sessionLength;
+      const ordinary = volleys.flatMap(([cue, count], wave) => {
+        const time = cue + clamp((cue - 1300) / (5840 - 1300), 0, 1) * 3300;
+        return Array.from({ length: count }, (_, i) => {
+          const across = clamp((i + between(.11, .89)) / count, .045, .955);
+          const aroundText = cue > 1200 && cue < 5840;
+          const y = aroundText ? (i % 3 === 0 ? between(.69, .80) : between(.077, .214)) : between(.115, .63);
+          return {
+            time: offset + time + between(0, cue > 6800 ? 180 : 250),
+            x: (index ? 1 - across : across) * width,
+            y: y * height,
+            color: session.palette[(i * 3 + wave) % session.palette.length],
+            style: styles[(i * 2 + wave) % styles.length],
+            size: between(.63, cue > 6750 ? 1.46 : 1.27),
+            strength: aroundText ? .77 : 1
+          };
+        });
+      });
+      const words = pattern[index].map((shell, i) => {
+        const travel = between(.78, 1.04);
+        return { ...shell, time: offset + patternBurstTime - travel * 1000 + i % 4 * 36,
+          travel, color: session.color, style: 'peony', size: .58, strength: .72,
+          message: session.label };
+      });
+      return ordinary.concat(words);
+    }).sort((first, second) => first.time - second.time);
+  }
+
+  function resizeSky() {
+    const nextWidth = fireworksScene.clientWidth;
+    const nextHeight = fireworksScene.clientHeight;
+    if (nextWidth === width && nextHeight === height) return;
+    width = nextWidth;
+    height = nextHeight;
+    compact = width < 580;
+    scale = Math.min(width, height);
+    const density = Math.min(window.devicePixelRatio || 1, compact ? 1.35 : 1.5);
+    canvas.width = background.width = Math.round(width * density);
+    canvas.height = background.height = Math.round(height * density);
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    sky.setTransform(density, 0, 0, density, 0, 0);
+    paintSky();
+    ctx.drawImage(background, 0, 0, width, height);
+    pattern = sessions.map(makePattern);
+    plan = makePlan();
+    shotIndex = plan.findIndex(shot => shot.time >= clock);
+    if (shotIndex < 0) shotIndex = plan.length;
+    rockets = [];
+    stars = [];
+    embers = [];
+    letters = [];
+    smoke = [];
+    flashes = [];
+    // Continue a burst already in view at the matching point of its new layout.
+    const session = Math.floor(clock / sessionLength);
+    const age = (clock % sessionLength - patternBurstTime) / 1000;
+    if (age >= 0 && age < patternLifetime && pattern[session]) {
+      for (const shell of pattern[session]) {
+        letters.push({ ...shell, age, color: sessions[session].color });
+      }
+    }
+  }
+
+  function spark(x, y, vx, vy, color, strength = 1) {
+    if (embers.length >= (compact ? 3100 : 5300)) return;
+    const life = between(.22, .92);
+    embers.push({ x, y, vx, vy, color, life, span: life, strength, phase: between(0, turn) });
+  }
+
+  function explode(rocket) {
+    const { x, y, color, points, style, size, strength } = rocket;
+    const recipe = type[style];
+    const count = Math.round((compact ? 91 : 142) * recipe.count * (points ? .45 : size));
+    const speed = clamp(scale * between(.35, .49) * size * recipe.speed, 68, 405);
+    const tilt = between(-.86, .86);
+    const rotation = between(0, turn);
+    const sin = Math.sin(tilt), cos = Math.cos(tilt);
+    flashes.push({ x, y, color, age: 0, size: clamp(speed * .53, 32, 140), strength });
+    for (let i = 0; i < 3; i++) {
+      smoke.push({ x: x + between(-14, 14), y: y + between(-12, 12),
+        vx: between(5, 22), age: 0, span: between(1.4, 3.3), size: between(14, 28) });
+    }
+    const limit = compact ? 2900 : 4400;
+    for (let i = 0; i < count && stars.length < limit; i++) {
+      const theta = rotation + (i / count) * turn + between(-.06, .06);
+      const depth = between(-1, 1);
+      const spread = style === 'ring' ? between(.90, 1.10) : Math.sqrt(1 - depth * depth) * between(.67, 1.15);
+      const vx = Math.cos(theta) * speed * spread;
+      const vy = Math.sin(theta) * speed * spread * (style === 'ring' ? .52 : 1);
+      stars.push({ x, y, vx: vx * cos - vy * sin, vy: vx * sin + vy * cos,
+        life: recipe.life * between(.46, 1.12), age: 0, strength,
+        color: i % 7 === 0 ? 1 : color, phase: between(0, turn), recipe,
+        shed: Math.random() < recipe.shed ? between(.08, .27) : Infinity,
+        crackle: Math.random() < recipe.crackle ? between(.52, .84) : Infinity });
+    }
+    for (let i = 0; i < 25; i++) spark(x, y, between(-88, 88), between(-95, 68), i % 3 ? 1 : 0);
+    if (points) {
+      letters.push({ x, y, points, color, age: 0 });
+      if (message.textContent !== rocket.message) message.textContent = rocket.message;
+    }
+  }
+
+  function launch(shot) {
+    const x = clamp(shot.x + between(-.18, .18) * width, width * .03, width * .97);
+    const y = height * between(.88, .94);
+    rockets.push({ ...shot, toX: shot.x, toY: shot.y, fromX: x, fromY: y, x, y,
+      age: 0, trail: 0, span: shot.travel ?? between(.66, 1.14) });
+  }
+
+  function line(x1, y1, x2, y2, color, power) {
+    if (x2 < -25 || x2 > width + 25 || y2 < -25 || y2 > height + 6 || power < .045) return;
+    const strength = power < .17 ? 0 : power < .34 ? 1 : power < .59 ? 2 : 3;
+    const bin = trailBins[color * trailLevels.length + strength];
+    bin.path ??= new Path2D();
+    bin.path.moveTo(x1, y1);
+    bin.path.lineTo(x2, y2);
+  }
+
+  function paintTrails() {
+    ctx.lineCap = 'round';
+    for (let i = 0; i < trailBins.length; i++) {
+      const bin = trailBins[i];
+      if (!bin.path) continue;
+      const strength = trailLevels[i % trailLevels.length];
+      ctx.strokeStyle = colors[Math.floor(i / trailLevels.length)];
+      ctx.lineWidth = compact ? 2.4 : 2.9;
+      ctx.globalAlpha = strength * .23;
+      ctx.stroke(bin.path);
+      ctx.lineWidth = strength > .6 ? 1.35 : .8;
+      ctx.globalAlpha = strength;
+      ctx.stroke(bin.path);
+      bin.path = null;
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function updateRockets(dt) {
+    for (const rocket of rockets) {
+      rocket.age += dt;
+      const progress = Math.min(rocket.age / rocket.span, 1);
+      const previousX = rocket.x, previousY = rocket.y;
+      rocket.x = rocket.fromX + (rocket.toX - rocket.fromX) * progress;
+      rocket.y = rocket.toY + (rocket.fromY - rocket.toY) * (1 - progress) ** 1.43;
+      line(previousX, previousY, rocket.x, rocket.y, 1, .88);
+      rocket.trail += dt;
+      while (rocket.trail >= .037) {
+        rocket.trail -= .037;
+        spark(rocket.x + between(-2, 2), rocket.y, between(-39, 39), between(14, 80), 1, .69);
+        spark(rocket.x, rocket.y, between(-23, 23), between(2, 43), 0, .9);
+      }
+      if (progress === 1) explode(rocket);
+    }
+    rockets = rockets.filter(rocket => rocket.age < rocket.span);
+  }
+
+  function updateStars(dt) {
+    for (const star of stars) {
+      star.age += dt;
+      if (star.age >= star.life) continue;
+      const progress = star.age / star.life;
+      const previousX = star.x, previousY = star.y;
+      const drag = Math.exp(-star.recipe.drag * dt);
+      star.vx *= drag;
+      star.vy = star.vy * drag + star.recipe.gravity * dt;
+      star.x += star.vx * dt;
+      star.y += star.vy * dt;
+      const flicker = .73 + Math.sin(star.phase + star.age * 24) * .24;
+      const intensity = (1 - progress) ** .66 * flicker * star.strength;
+      const tail = clamp(Math.min(star.age, .042) / Math.max(dt, .01), 1, 4.2);
+      line(star.x - (star.x - previousX) * tail, star.y - (star.y - previousY) * tail,
+        star.x, star.y, progress < .055 ? 0 : star.color, intensity);
+      if (star.age >= star.shed && progress < .81) {
+        star.shed += between(.083, .17);
+        spark(star.x, star.y, star.vx * .41 + between(-11, 11), star.vy * .53 + between(-7, 16), 1, .65);
+      }
+      if (progress >= star.crackle) {
+        star.crackle = Infinity;
+        for (let i = 0; i < (compact ? 5 : 8); i++) {
+          spark(star.x, star.y, star.vx * .44 + between(-47, 47), star.vy * .49 + between(-52, 42), i % 2 ? 0 : 1, 1.13);
+        }
+      }
+    }
+    stars = stars.filter(star => star.age < star.life);
+  }
+
+  function updateEmbers(dt) {
+    const drag = Math.exp(-2.4 * dt);
+    for (const ember of embers) {
+      ember.life -= dt;
+      if (ember.life <= 0) continue;
+      const x = ember.x, y = ember.y;
+      ember.vx *= drag;
+      ember.vy = ember.vy * drag + 113 * dt;
+      ember.x += ember.vx * dt;
+      ember.y += ember.vy * dt;
+      const pulse = .64 + Math.sin(ember.phase + ember.life * 42) * .34;
+      line(x, y - .6, ember.x, ember.y, ember.color, ember.life / ember.span * ember.strength * pulse);
+    }
+    embers = embers.filter(ember => ember.life > 0);
+  }
+
+  function paintLetters(shell, dt, still = false) {
+    const age = shell.age;
+    // Drag slows each star as it reaches the shell's projected pattern. The
+    // same stars then drift downward and cool without being redrawn as text.
+    const reach = 1 - Math.exp(-5.1 * formationSeconds);
+    const spread = still ? 1 : (1 - Math.exp(-5.1 * age)) / reach;
+    const older = (1 - Math.exp(-5.1 * Math.max(0, age - .052))) / reach;
+    const radius = compact ? 1 : 1.18;
+    for (const point of shell.points) {
+      const falling = still ? 0 : Math.max(0, age - dissolveStart - point.release);
+      const brightness = clamp(1 - falling / point.fade, 0, 1);
+      if (!brightness) continue;
+      const drift = still ? 0 : clamp(age - formationSeconds, 0, readSeconds);
+      const drop = point.fall * (falling - .32 * (1 - Math.exp(-falling / .32)));
+      const x = shell.x + (point.x - shell.x) * spread + Math.sin(point.phase + age * 1.5) * drift * .21 + point.wind * falling;
+      const y = shell.y + (point.y - shell.y) * spread + drift * .85 + drop;
+      const twinkle = .77 + Math.sin(point.phase + age * 24) * .22;
+      const light = twinkle * brightness;
+      if (!still) {
+        const behind = spread - older;
+        line(x - (point.x - shell.x) * behind, y - (point.y - shell.y) * behind - point.fall * falling * .044,
+          x, y, age < .14 ? 0 : shell.color, light * (age < .6 ? 1 : .27));
+        if (falling > 0 && falling < .83 && point.core && Math.random() < dt * .23) {
+          spark(x, y, point.wind + between(-23, 23), between(-20, 28), 1, .95);
+        }
+      }
+      const size = point.radius * radius;
+      ctx.globalAlpha = light * .25;
+      ctx.fillStyle = colors[shell.color];
+      ctx.fillRect(x - size * 1.25, y - size * 1.25, size * 2.5, size * 2.5);
+      ctx.globalAlpha = light;
+      ctx.fillStyle = point.core ? colors[0] : colors[shell.color];
+      ctx.fillRect(x - size * .5, y - size * .5, size, size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function animate(now) {
+    const elapsed = last ? (now - last) / 1000 : 0;
+    if (last && elapsed < 1 / 40) {
+      frame = requestAnimationFrame(animate);
+      return;
+    }
+    const dt = Math.min(elapsed, .08);
+    last = now;
+    if (!document.hidden) clock += Math.min(elapsed, .2) * 1000;
+    while (shotIndex < plan.length && clock >= plan[shotIndex].time) launch(plan[shotIndex++]);
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(background, 0, 0, width, height);
+    for (const puff of smoke) {
+      puff.age += dt;
+      puff.x += puff.vx * dt;
+      puff.y -= dt * 11;
+      const progress = puff.age / puff.span;
+      if (progress < 1) bloom(smokeSprite, puff.x, puff.y, puff.size + puff.age * 34, Math.sin(progress * Math.PI) * .088);
+    }
+    smoke = smoke.filter(puff => puff.age < puff.span);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const flash of flashes) {
+      flash.age += dt;
+      const power = Math.max(0, 1 - flash.age / .22);
+      if (!power) continue;
+      bloom(glow[flash.color], flash.x, flash.y, flash.size * (1.08 + flash.age * 2.4), power * flash.strength * .60);
+      bloom(glow[0], flash.x, flash.y, Math.max(8, flash.size * .19) * power, power);
+    }
+    flashes = flashes.filter(flash => flash.age < .22);
+    ctx.globalAlpha = 1;
+    updateRockets(dt);
+    updateStars(dt);
+    updateEmbers(dt);
+    for (const shell of letters) {
+      shell.age += dt;
+      if (shell.age < patternLifetime) paintLetters(shell, dt);
+    }
+    letters = letters.filter(shell => shell.age < patternLifetime);
+    paintTrails();
+    if (clock >= sessionLength * sessions.length) {
+      const ember = embers.find(point => point.x > width * .31 && point.x < width * .69 &&
+        point.y > height * .16 && point.y < height * .50 && point.color === 1);
+      showTeaser(ember && { x: ember.x / width * 100, y: ember.y / height * 100 });
+    }
+    else frame = requestAnimationFrame(animate);
+  }
+
+  message.textContent = '';
+  resizeSky();
+  if (reducedMotion.matches) {
+    function still(index) {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(background, 0, 0, width, height);
+      ctx.globalCompositeOperation = 'lighter';
+      for (const shell of pattern[index]) paintLetters({ ...shell, age: formationSeconds, color: sessions[index].color }, 0, true);
+      message.textContent = sessions[index].label;
+    }
+    function redrawStill() {
+      resizeSky();
+      still(announced);
+    }
+    announced = 0;
+    still(announced);
+    window.addEventListener('resize', redrawStill);
+    const transition = window.setTimeout(() => still(++announced), readSeconds * 1000);
+    const duration = window.setTimeout(() => showTeaser(), readSeconds * sessions.length * 1000);
+    fireworkCleanup = () => {
+      window.clearTimeout(transition);
+      window.clearTimeout(duration);
+      window.removeEventListener('resize', redrawStill);
+    };
+    return;
+  }
+  window.addEventListener('resize', resizeSky);
+  frame = requestAnimationFrame(animate);
+  fireworkCleanup = () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener('resize', resizeSky);
+  };
+}
+  </script>
+</body>
+</html>
